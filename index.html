@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti 💌</title>
+
+<style>
+  :root{
+    --bg: #f6fbf9;
+    --accent: #6aa06a;
+    --card: #fff4e6;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --radius: 12px;
+    --maxw: 760px;
+  }
+  *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Times New Roman', Times, serif;
+  }
+  body{
+    background: linear-gradient(180deg,#e9dbc8 0%,#f6f1e7 100%);
+    display:flex;
+    justify-content:center;
+    padding:20px;
+  }
+  .wrap{max-width:var(--maxw);width:100%;position:relative;}
+
+  /* Mensaje de bienvenida */
+  #welcome{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(180deg,#f6e2c8 0%,#fff4e6 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    z-index:10;
+  }
+  #welcome h1{
+    font-size:32px;
+    color:#442a10;
+    margin-bottom:20px;
+  }
+  #welcome p{
+    font-size:20px;
+    color:#3b240a;
+    margin-bottom:30px;
+  }
+  #welcome button{
+    padding:14px 26px;
+    border-radius:50px;
+    border:none;
+    background:#d7b98e;
+    color:#3b240a;
+    font-weight:bold;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition:transform 0.2s ease, background 0.3s ease;
+  }
+  #welcome button:hover{
+    transform:scale(1.05);
+    background:#e2c79a;
+  }
+
+  .phrase{
+    font-size:28px;
+    color:#442a10;
+    text-align:center;
+    margin-bottom:20px;
+    cursor:pointer;
+  }
+  .cursor{display:inline-block;width:6px;height:18px;background:var(--accent);margin-left:4px;border-radius:3px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  .card{
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 5px double #d2b48c;
+    position: relative;
+  }
+  .card::before,
+  .card::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    border:2px solid #d2b48c;
+    top:-5px;
+    left:-5px;
+    border-radius:14px;
+    pointer-events:none;
+  }
+
+  .message{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.6s ease,opacity 0.3s ease;
+    opacity:0;
+  }
+  .message.visible{
+    max-height:2000px;
+    opacity:1;
+    padding-top:15px;
+  }
+  .message p{
+    margin-bottom:16px;
+    line-height:1.6;
+    font-size:20px;
+    color:#3b240a;
+    text-align:justify;
+  }
+  .open-btn{
+    display:block;
+    margin:15px auto;
+    padding:14px 26px;
+    border-radius:50px;
+    border:none;
+    background:#d7b98e;
+    color:#3b240a;
+    font-weight:bold;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition:transform 0.2s ease, background 0.3s ease;
+  }
+  .open-btn:hover{
+    transform:scale(1.05);
+    background:#e2c79a;
+  }
+  .floaters{position:absolute;inset:0;pointer-events:none;}
+  .floater{position:absolute;font-size:24px;animation:floatUp linear infinite;}
+  @keyframes floatUp{
+    0%{transform:translateY(100px) translateX(0) rotate(0deg); opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-200px) translateX(20px) rotate(360deg); opacity:0;}
+  }
+  .controls{display:flex;justify-content:center;gap:10px;margin-top:15px;}
+  .btn-music{
+    padding:10px 18px;
+    border-radius:14px;
+    border:none;
+    background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    cursor:pointer;
+    font-size:16px;
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <!-- Bienvenida -->
+  <div id="welcome">
+    <h1>¡Hola mi bonita! 💕</h1>
+    <p>Esta cartita es solo para ti...<br>Presiona el botón para descubrir lo que te escribí 💌</p>
+    <button id="startBtn">Abrir carta 💖</button>
+  </div>
+
+  <div class="phrase" id="phrase">Esta cartita es solo para ti, mi bonita ❤️ <span class="cursor"></span></div>
+  
+  <div class="card">
+    <button class="open-btn" id="revealBtn">Abrir carta 💌</button>
+    <div class="message" id="messageBlock">
+      <p>Holaaaaa, mi bonita 💕:</p>
+      <p>La verdad, mientras escribo esto no puedo dejar de sonreírle a la pantalla. Nunca imaginé que estaría tan feliz escribiendo una carta, y saber que es para ti me tiene con el corazón lleno de alegría… y también un poquito de nervios, supongo que es porque es la primera carta que te envío, y quiero que en cada palabra sientas cuánto agradezco a Dios, al universo o a quien sea por haberte puesto en mi camino.</p>
+      <p>Durante este año pasaron muchas cosas, pero nada tan inesperado ni tan bonito como tú. De pronto, la vida me sorprendió contigo y llegaste a poner mi mundo de cabeza sí, de cabeza porque aunque sé que la primera vez que te escribí mis intenciones eran solo responder a tu nota, vencer un poco de mis miedos y animarme a socializar un poco más, jamás imaginé que ese pequeño mensaje sería el comienzo de algo tan lindo.</p>
+      <p>Y aunque me tomó un poco de tiempo asimilarlo, sobre todo porque yo no buscaba nada… y terminé queriendo tenerlo todo contigo. Fue un giro totalmente inesperado, pero uno por el que hoy estoy profundamente agradecida. Y si pudiera darle las gracias a alguien, sería a la chica del video de TikTok, porque gracias a ese video todo comenzó contigo. De no haber sido así, tal vez hoy no estaría escribiéndote esta carta, ni sonriendo tanto al pensar en ti. Y sinceramente, ya no puedo imaginar cómo sería mi vida sin tu presencia en ella. Por eso, y por tantas otras cosas, digo que ella sería la persona a la que le agradecería, porque gracias a eso estoy conociendo a una persona tan linda y tan especial: tú, mi bonita.</p>
+      <p>Y hoy… hoy es tu día, un día que me alegra desde ahora, solo de pensar de que se celebra tu existencia, porque si hay algo que merece celebrarse, eres tú, por todo lo que eres, por todo lo que das, y por lo mucho que iluminas la vida de quienes tienen la suerte de tenerte en ella (incluyéndome).</p>
+      <p>Por eso quiero desearte un feliz cumpleaños, mi bonita, que este nuevo año te regale motivos infinitos para sonreír, que tengas más risas que lágrimas, y que la vida te abrace siempre con cosas bonitas, que cada día te encuentres rodeada de amor, de personas que te quieran bien, y de sueños que se vuelvan realidad.</p>
+      <p>Deseo que hoy te la pases increíble, rodeada de cariño, de alegría y de todo aquello que te haga feliz. Gracias por existir, por llegar, y por hacerme sentir tanto en tan poco tiempo. Eres lo mejor que me ha pasado, y no me cansaré de repetirlo. Todo lo que me haces sentir es completamente nuevo para mí, y quiero seguir sintiendo esto contigo.</p>
+      <p>Esta carta te la escribo con muchísimo amor y cariño. Me encantaría poder entregártela en persona, y sé que algún día lo haré. Al igual que esta será solo la primera de muchas mi bonita.</p>
+      <p>Feliz vuelta al sooool, mi pequeña.<br>Te quiere con todo su corazón, tu preciosa ❤️</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-music" id="toggleMusic">▶ Reproducir música</button>
+  </div>
+
+  <div class="floaters" id="floaters"></div>
+</div>
+
+<audio id="bgAudio" loop>
+  <source src="Cigarettes After Sex - Heavenly.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<audio id="clickSound">
+  <source src="click-409642.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const startBtn = document.getElementById('startBtn');
+  const welcome = document.getElementById('welcome');
+  const revealBtn = document.getElementById('revealBtn');
+  const messageBlock = document.getElementById('messageBlock');
+  const floaters = document.getElementById('floaters');
+  const toggleMusicBtn = document.getElementById('toggleMusic');
+  const audio = document.getElementById('bgAudio');
+  const clickSound = document.getElementById('clickSound');
+
+  let musicPlaying = false;
+
+  // Abrir carta desde bienvenida y música automática
+  startBtn.addEventListener('click',()=>{
+    welcome.style.display='none';
+    messageBlock.classList.add('visible');
+    createFloaters();
+    audio.play().catch(()=>{});
+    musicPlaying = true;
+    toggleMusicBtn.textContent = '⏸ Pausar música';
+  });
+
+  // Abrir carta con clic normal
+  revealBtn.addEventListener('click',()=>{
+    clickSound.play();
+    messageBlock.classList.add('visible');
+    createFloaters();
+  });
+
+  // Música play/pause
+  toggleMusicBtn.addEventListener('click',()=>{
+    if(!musicPlaying){
+      audio.play().catch(()=>{});
+      toggleMusicBtn.textContent='⏸ Pausar música';
+      musicPlaying=true;
+    } else {
+      audio.pause();
+      toggleMusicBtn.textContent='▶ Reproducir música';
+      musicPlaying=false;
+    }
+  });
+
+  // Corazones flotando
+  function createFloaters(){
+    floaters.innerHTML='';
+    for(let i=0;i<20;i++){
+      const el = document.createElement('div');
+      el.className='floater';
+      el.textContent = Math.random()>0.5?'💕':'❤️';
+      el.style.left=Math.random()*90+'%';
+      el.style.fontSize=(16+Math.random()*20)+'px';
+      el.style.animationDuration=(3+Math.random()*3)+'s';
+      floaters.appendChild(el);
+    }
+  }
+});
+</script>
+</body>
+</html>
